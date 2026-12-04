@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="CART3R Fortnite Hub — browse cosmetics and organize your gift list.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>CART3R Fortnite Hub</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">C</span><div><b>CART3R</b><small>FORTNITE HUB</small></div></div>
+    <button id="refreshBtn" class="icon-btn" aria-label="Refresh shop">↻</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR FORTNITE COMPANION</p>
+      <h1>THE SHOP.<br><em>YOUR PICKS.</em></h1>
+      <p class="sub">Browse cosmetics, save favourites, and organize gifts before completing any purchase in Fortnite.</p>
+      <a class="primary" href="https://www.fortnite.com/" target="_blank" rel="noopener">OPEN FORTNITE ↗</a>
+      <div class="note">Purchases and gifts must be completed in Fortnite through Epic Games.</div>
+    </section>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-tab="shop">SHOP</button>
+      <button class="tab" data-tab="list">GIFT LIST <span id="count">0</span></button>
+      <button class="tab" data-tab="account">ACCOUNT</button>
+    </nav>
+
+    <section id="shop" class="panel active">
+      <div class="section-head"><div><p class="eyebrow">DISCOVER</p><h2>Cosmetics</h2></div><span id="shopStatus" class="status">Loading shop…</span></div>
+      <input id="search" class="search" type="search" placeholder="Search skins and cosmetics…" autocomplete="off">
+      <div id="items" class="items"><div class="empty">Loading Fortnite cosmetics…</div></div>
+    </section>
+
+    <section id="list" class="panel">
+      <div class="section-head"><div><p class="eyebrow">YOUR SAVED PICKS</p><h2>Gift list</h2></div></div>
+      <label class="field-label" for="recipient">Recipient display name (your note)</label>
+      <input id="recipient" class="search" placeholder="Enter recipient display name">
+      <p class="hint">This is only a local note. It does not verify a Fortnite account or send a gift.</p>
+      <div id="giftItems" class="items"></div>
+      <button id="clearList" class="secondary">Clear gift list</button>
+    </section>
+
+    <section id="account" class="panel">
+      <p class="eyebrow">ACCOUNT & HANDOFF</p><h2>Epic account</h2>
+      <p class="sub">For safety, sign in only on Epic's official website. CART3R does not collect or store your Epic password, session cookies, or account tokens.</p>
+      <a class="primary" href="https://www.epicgames.com/id/login" target="_blank" rel="noopener">SIGN IN ON EPIC ↗</a>
+      <a class="secondary link-button" href="https://www.fortnite.com/" target="_blank" rel="noopener">OPEN FORTNITE ↗</a>
+      <div class="info-card"><b>What this app can do</b><p>Browse public cosmetic information, save a gift-planning list on this device, and open official Epic/Fortnite pages.</p></div>
+      <div class="info-card warning"><b>What it cannot do</b><p>Verify a recipient, buy V-Bucks, unlock paid skins, send gifts, or confirm delivery. Those actions are controlled by Epic inside Fortnite.</p></div>
+    </section>
+  </main>
+  <footer>UNOFFICIAL FAN-MADE COMPANION · NOT AFFILIATED WITH EPIC GAMES</footer>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
